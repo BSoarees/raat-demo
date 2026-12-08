@@ -15,7 +15,7 @@
   function updateSum() {
     if (!sum) return;
     let total = 0;
-    const items = slots.map((s) => { const t = activeTrack(s), all = $$('.opt', t), o = current(t); total += +o.dataset.price; const c = $('.slot-count', s); if (c) c.textContent = (all.indexOf(o) + 1) + '/' + all.length; return `<li><a href="${o.href}" target="_blank" rel="noopener">${o.dataset.name}</a><span>${brl(+o.dataset.price)}</span></li>`; });
+    const items = slots.map((s) => { const t = activeTrack(s), all = $$('.opt', t), o = current(t); total += +o.dataset.price; const c = $('.slot-count', s); if (c) c.textContent = (all.indexOf(o) + 1) + '/' + all.length; return `<li><a href="${o.getAttribute('href')}"${o.target ? ' target="_blank" rel="noopener"' : ''}>${o.dataset.name}</a><span>${brl(+o.dataset.price)}</span></li>`; });
     $('ul', sum).innerHTML = items.join('');
     $('.look-total b', sum).textContent = brl(total);
     sum.hidden = false;
