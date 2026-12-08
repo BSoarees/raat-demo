@@ -31,8 +31,8 @@
 <div class="cart-empty" data-cart-empty hidden><p>Sua sacola está vazia.</p><a class="btn" href="todos.html">Ver todos os produtos</a></div></div>
 <aside class="sum" data-cart-sum hidden>
 <div class="coupon"><label class="field-label" for="cupom">Cupom</label><div class="coupon-row"><input id="cupom" type="text" autocomplete="off" inputmode="text" maxlength="24" placeholder="Código"><button type="button" class="btn-line" data-coupon>Aplicar</button></div><p class="hint" data-coupon-msg role="status"></p></div>
-<dl class="totals"><div><dt>Subtotal</dt><dd data-subtotal></dd></div><div><dt>Envio</dt><dd>Calculado pelo CEP na loja</dd></div><div class="total"><dt>Total</dt><dd data-total></dd></div></dl>
-<p class="hint">Frete grátis: o site informa dois valores mínimos (R$ 299,99 na faixa do topo e R$ 199,99 na página de produto). Regra a confirmar com a RAAT.</p>
+<dl class="totals"><div><dt>Subtotal</dt><dd data-subtotal></dd></div><div data-discount-row hidden><dt>Desconto <span data-discount-code></span></dt><dd data-discount></dd></div><div><dt>Envio</dt><dd data-shipping>Calculado pelo CEP na loja</dd></div><div class="total"><dt>Total</dt><dd data-total></dd></div></dl>
+<p class="hint" data-ship-rule>Frete grátis: o site informa dois valores mínimos (R$ 299,99 na faixa do topo e R$ 199,99 na página de produto). Regra a confirmar com a RAAT.</p>
 <div class="paybar"><a class="btn btn-full" href="checkout.html">Avançar para o pagamento</a></div>
 <ul class="trust"><li>Devolução ou troca fácil em até 7 dias</li><li>Compra segura RAAT</li><li>Entrega em todo o Brasil</li></ul>
 </aside></div></div></section></main>
@@ -45,6 +45,6 @@
 </div>
 <p>RAAT VESTUARIO LTDA · CNPJ 53.053.653/0001-03</p>
 <p class="small">Esta página é um estudo de design feito pela Crxate e não é o site oficial da RAAT. Marca, fotos, textos e preços pertencem à RAAT e foram consultados em raat.com.br em 08/12/2026. Nenhuma venda acontece aqui e nenhum dado é enviado.</p>
-<p class="small"><a href="https://raat.com.br/" target="_blank" rel="noopener">Ir para o site oficial</a></p></div></footer>
-<script src="shop-data.js" defer></script><script src="shop.js" defer></script>
+<p class="small"><a href="https://raat.com.br/" target="_blank" rel="noopener">Ir para o site oficial</a> · <a href="painel.html">Painel da demonstração</a></p></div></footer>
+<script src="catalog-data.js" defer></script><script src="store.js" defer></script><script src="shop.js" defer></script>
 </body></html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="arena">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Painel da demonstração · RAAT (demo não oficial)</title>
+<meta name="description" content="Estudo de design para a RAAT. Demo não oficial; compras acontecem em raat.com.br.">
+<meta name="theme-color" content="#171717">
+<link rel="preload" href="fonts/redhat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="shop admin">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="demo-bar">Estudo de design, demo não oficial. As compras acontecem em <a href="https://raat.com.br/" target="_blank" rel="noopener">raat.com.br</a></div>
+<header class="top"><a class="brand" href="index.html" aria-label="RAAT, início"><img src="img/logo-claro.png" alt="RAAT" width="673" height="182"></a>
+<span class="admin-tag">Painel</span><a class="bag" href="todos.html">Ver loja</a></header>
+<div class="demo-band" role="note"><strong>Demonstração</strong> Painel de exemplo, sem login. O que você alterar fica só neste navegador; nenhum dado é enviado.</div>
+<main id="conteudo"><div class="wrap">
+<div class="filters admin-tabs" role="tablist" aria-label="Áreas do painel">
+<button type="button" role="tab" data-tab="conversa" aria-pressed="true">Conversa</button>
+<button type="button" role="tab" data-tab="produtos" aria-pressed="false">Produtos</button>
+<button type="button" role="tab" data-tab="frete" aria-pressed="false">Frete e cupons</button>
+<button type="button" role="tab" data-tab="crm" aria-pressed="false">Clientes e pedidos</button>
+</div>
+
+<section class="apane" data-pane="conversa">
+<h1>Conversa</h1>
+<p class="hint ck-fake">Demonstração: aqui um interpretador local, no seu navegador, entende um conjunto fixo de comandos. Na versão real, a conversa usa IA (Claude API com ferramentas, rodando no servidor) e entende pedidos livres. Nos dois casos, nada é aplicado sem a sua confirmação.</p>
+<div class="chat-log" data-chat-log role="log" aria-live="polite"></div>
+<div class="chips" data-chips></div>
+<div class="chat-row"><input type="text" data-chat-in autocomplete="off" maxlength="200" placeholder="Ex.: muda o preço da camisa branca para 189,90" aria-label="Escreva um pedido"><button type="button" class="btn" data-chat-send>Enviar</button></div>
+</section>
+
+<section class="apane" data-pane="produtos" hidden>
+<h1>Produtos</h1>
+<div class="atools"><input type="search" data-psearch autocomplete="off" placeholder="Buscar por nome" aria-label="Buscar produto"><button type="button" class="btn" data-padd>Adicionar produto</button></div>
+<p class="cat-count"><span data-pcount>0</span> produtos</p>
+<div class="plist" data-plist></div>
+</section>
+
+<section class="apane" data-pane="frete" hidden>
+<h1>Frete e cupons</h1>
+<h2>Frete</h2>
+<p class="hint">O site da RAAT informa hoje dois valores mínimos para frete grátis (R$ 299,99 e R$ 199,99). Por isso a demo começa sem regra definida. O que você definir aqui passa a valer na sacola e no checkout da demo.</p>
+<div class="fgrid agrid">
+<label class="fld afld "><span>Frete grátis acima de (R$)</span><input type="text" inputmode="decimal" data-ship-min placeholder="Sem regra"></label>
+<label class="fld afld "><span>Valor do frete (R$)</span><input type="text" inputmode="decimal" data-ship-val placeholder="Calculado pelo CEP"></label>
+</div>
+<button type="button" class="btn" data-ship-save>Salvar frete</button><p class="hint" data-ship-msg role="status"></p>
+<h2 class="a-h2">Cupons</h2>
+<div class="plist" data-coupons></div>
+<div class="fgrid agrid agrid-3">
+<label class="fld afld "><span>Código</span><input type="text" data-cp-code maxlength="24" autocomplete="off" placeholder="EXEMPLO10"></label>
+<label class="fld afld "><span>Tipo</span><select data-cp-type><option value="pct">% de desconto</option><option value="fix">R$ de desconto</option></select></label>
+<label class="fld afld "><span>Valor</span><input type="text" inputmode="decimal" data-cp-val placeholder="10"></label>
+</div>
+<button type="button" class="btn" data-cp-add>Adicionar cupom</button><p class="hint" data-cp-msg role="status"></p>
+</section>
+
+<section class="apane" data-pane="crm" hidden>
+<h1>Clientes e pedidos</h1>
+<p class="hint ck-fake"><strong>Dados de exemplo.</strong> Clientes, pedidos e carrinhos abaixo são fictícios e servem só para mostrar a tela. Os produtos e preços são os do catálogo da demo.</p>
+<h2>Carrinhos abandonados <span class="tag-ex">exemplo</span></h2>
+<div class="plist" data-crm-carts></div>
+<p class="hint">O botão abre o WhatsApp com a mensagem pronta para um número fictício. A demo não envia nada.</p>
+<h2 class="a-h2">Pedidos <span class="tag-ex">exemplo</span></h2>
+<div class="plist" data-crm-orders></div>
+<h2 class="a-h2">Clientes <span class="tag-ex">exemplo</span></h2>
+<div class="plist" data-crm-clients></div>
+</section>
+
+<div class="areset"><button type="button" class="btn-line" data-reset>Restaurar dados da demo</button><p class="hint" data-reset-msg role="status">Desfaz tudo o que foi alterado no painel neste navegador.</p></div>
+</div></main>
+
+<dialog class="dlg adlg" data-edit aria-labelledby="edit-t"><h2 id="edit-t" data-edit-title>Editar produto</h2>
+<div class="fgrid agrid">
+<label class="fld afld fld-wide"><span>Nome</span><input type="text" data-e="name" maxlength="120" autocomplete="off"></label>
+<label class="fld afld "><span>Preço (R$)</span><input type="text" inputmode="decimal" data-e="regular"></label>
+<label class="fld afld "><span>Preço promocional (R$)</span><input type="text" inputmode="decimal" data-e="promo" placeholder="Sem promoção"></label>
+<label class="fld afld fld-wide"><span>Categoria</span><select data-e="cat"></select></label>
+<label class="fld afld fld-wide"><span>Tamanhos (separados por vírgula)</span><input type="text" data-e="sizes" autocomplete="off" placeholder="P, M, G"></label>
+<label class="fld afld "><span>Estoque</span><input type="text" inputmode="numeric" data-e="stock" placeholder="Não controlado"></label>
+<label class="fld afld acheck"><span>No ar</span><input type="checkbox" data-e="active"></label>
+<div class="fld afld fld-wide"><span>Foto</span><div class="aphoto"><img data-e-img src="img/logo-escuro.png" alt="" width="96" height="128"><label class="btn-line aphoto-btn">Trocar foto<input type="file" accept="image/*" data-e="photo" hidden></label></div><em class="hint">A foto é reduzida e guardada só neste navegador.</em></div>
+</div>
+<p class="hint" data-edit-msg role="status"></p>
+<div class="ck-nav"><button type="button" class="btn" data-edit-save>Salvar</button><button type="button" class="link" data-edit-rm>Remover produto</button><button type="button" class="link" data-edit-close>Cancelar</button></div>
+</dialog>
+
+<script src="catalog-data.js" defer></script><script src="store.js" defer></script><script src="assistant-local.js" defer></script><script src="admin.js" defer></script>
+</body></html>
