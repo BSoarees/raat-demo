@@ -6,7 +6,8 @@
               | { choose: { question, options: [{ label, calls }] } }   pede para escolher entre produtos parecidos
    As ferramentas (update_product, remove_product, add_product, set_shipping, add_coupon, remove_coupon, list_products)
    são definidas em admin.js. Na versão real, basta trocar ESTE arquivo por um módulo que envia o texto ao servidor,
-   onde a Claude API recebe as mesmas ferramentas e devolve as mesmas chamadas. A chave fica no servidor, nunca aqui. */
+   onde a Claude API receberia as mesmas ferramentas e devolveria as mesmas chamadas (arquitetura proposta, ainda não construída).
+   A chave ficaria no servidor, nunca aqui. */
 (() => {
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[?!.]+$/g, '').replace(/\s+/g, ' ').trim();
   const M = '(?:r\\$ ?)?(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)(?: reais)?';
