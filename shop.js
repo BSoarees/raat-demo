@@ -91,7 +91,7 @@
     $('[data-subtotal]').textContent = brl(t.subtotal); $('[data-total]').textContent = brl(t.total);
     const d = $('[data-discount-row]'); if (d) { d.hidden = !t.discount; if (t.discount) { $('[data-discount]').textContent = '− ' + brl(t.discount); $('[data-discount-code]').textContent = t.coupon.code; } }
     const ship = $('[data-shipping]'); if (ship) ship.textContent = t.free ? 'Grátis' : (t.shipping != null ? brl(t.shipping) : 'Calculado pelo CEP na loja');
-    const rule = $('[data-ship-rule]'); if (rule && t.settings.freeShippingMin != null) rule.textContent = (t.free ? 'Frete grátis aplicado. ' : `Faltam ${brl(t.missing)} para frete grátis. `) + `Regra definida no painel da demonstração: frete grátis acima de ${brl(t.settings.freeShippingMin)}.`;
+    const rule = $('[data-ship-rule]'); if (rule && t.settings.freeShippingMin != null) rule.textContent = (t.free ? 'Frete grátis aplicado. ' : `Faltam ${brl(t.missing)} para frete grátis. `) + `Regra definida no CRM da demonstração: frete grátis acima de ${brl(t.settings.freeShippingMin)}.`;
     return t;
   };
 
@@ -109,8 +109,8 @@
     });
     $('[data-coupon]').addEventListener('click', () => {
       const code = $('#cupom').value.trim().toUpperCase(); const m = $('[data-coupon-msg]'); const list = store.settings().coupons;
-      if (!list.length) { m.textContent = 'Demonstração: cupons são validados só na loja da RAAT. Para testar aqui, crie um cupom no painel da demo.'; return; }
-      if (list.some((c) => c.code === code)) { setCoupon(code); m.textContent = 'Cupom aplicado (regra do painel da demonstração).'; } else { setCoupon(''); m.textContent = 'Cupom não encontrado no painel da demonstração.'; }
+      if (!list.length) { m.textContent = 'Demonstração: cupons são validados só na loja da RAAT. Para testar aqui, crie um cupom no CRM da demo, em Frete e cupons.'; return; }
+      if (list.some((c) => c.code === code)) { setCoupon(code); m.textContent = 'Cupom aplicado (regra criada no CRM da demonstração).'; } else { setCoupon(''); m.textContent = 'Cupom não encontrado no CRM da demonstração.'; }
       draw();
     });
     draw();
